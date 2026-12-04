@@ -12,7 +12,7 @@ function PortraitLetter({ letter, portrait, sequenceIndex }: PortraitLetterProps
     <span className="relative inline-block">
       <span className="text-transparent">{letter}</span>
       <span
-        className="absolute left-1/2 top-[48%] h-[0.92em] w-[0.6em] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[50%] border-[0.07em] border-accent bg-ink motion-safe:animate-blur-in"
+        className="absolute left-1/2 top-[48%] h-[0.92em] w-[0.6em] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[50%] border-[0.07em] border-ink bg-ink motion-safe:animate-blur-in"
         style={staggerDelay(sequenceIndex)}
       >
         <Image
@@ -47,12 +47,12 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="surface-ink relative isolate flex flex-col items-center justify-center overflow-hidden px-4 pb-24 pt-14 sm:min-h-[min(calc(100svh-4rem),54rem)] sm:pt-12"
+      className="relative isolate bg-blue flex flex-col items-center justify-center overflow-hidden px-4 pb-24 pt-14 sm:min-h-[min(calc(100svh-4rem),54rem)] sm:pt-12"
     >
       <h1
         id="hero-title"
         aria-label={profile.name.display}
-        className="text-center font-serif text-[length:clamp(3rem,min(15vw,19svh),11rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-accent-soft"
+        className="text-center font-serif text-[length:clamp(3rem,min(15vw,19svh),11rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-ink"
       >
         <NameLine>
           <BlurLetters text={lineAbove} />
@@ -68,7 +68,7 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
       </h1>
 
       <p
-        className="mt-9 max-w-2xl text-balance text-center font-serif text-lg leading-relaxed text-on-ink motion-safe:animate-blur-in sm:text-xl"
+        className="mt-9 max-w-2xl text-balance text-center font-serif text-lg leading-relaxed text-ink-soft motion-safe:animate-blur-in sm:text-xl"
         style={introDelay}
       >
         {profile.tagline}
@@ -76,7 +76,7 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
 
       <a
         href="#about"
-        className="absolute bottom-5 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 px-3 font-sans text-sm font-semibold text-on-ink-soft transition-colors duration-200 hover:text-on-ink"
+        className="absolute bottom-5 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 px-3 font-sans text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-ink"
       >
         Discover the portfolio
         <ArrowDown aria-hidden="true" className="size-4" />

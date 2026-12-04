@@ -8,7 +8,8 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const TRAIL_LIFETIME_MS = 380;
 const MAX_POINTS = 32;
 const HEAD_WIDTH_PX = 7;
-const OPACITY = 0.35;
+// Navy is the one palette colour that shows on every surface; this light a touch keeps it a trace, not a stroke.
+const OPACITY = 0.2;
 
 /** Only for a mouse on a desktop, and never when the visitor asks for reduced motion. */
 function useIsTrailWanted() {
@@ -62,7 +63,7 @@ function prepareContext(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d");
   if (!context) return null;
   fitToViewport(canvas, context);
-  applyStyle(context, getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim());
+  applyStyle(context, getComputedStyle(document.documentElement).getPropertyValue("--color-ink").trim());
   return context;
 }
 
@@ -99,7 +100,7 @@ function startTrail(canvas: HTMLCanvasElement) {
   };
 }
 
-/** A soft Olympic Blue trail behind the mouse; purely decorative, it never blocks a click. */
+/** A soft navy trail behind the mouse; purely decorative, it never blocks a click. */
 export function CursorTrail() {
   const isWanted = useIsTrailWanted();
   const canvasRef = useRef<HTMLCanvasElement>(null);

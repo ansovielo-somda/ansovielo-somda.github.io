@@ -62,13 +62,13 @@ function BrandName({ name, homeLabel }: { name: string; homeLabel: string }) {
   );
 }
 
-const LINK_CLASS = "transition-colors duration-200 hover:text-accent-soft aria-[current=true]:text-accent-soft";
+const LINK_CLASS = "text-ink-soft transition-colors duration-200 hover:text-ink aria-[current=true]:text-ink";
 // The current section is marked by a bar as well as a colour, so it never relies on colour alone.
 const DESKTOP_LINK_CLASS = cn(
   LINK_CLASS,
-  "relative py-1 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none",
+  "relative py-1 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-200 aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none",
 );
-const MOBILE_LINK_CLASS = cn(LINK_CLASS, "-ml-3.5 flex min-h-12 items-center border-l-2 border-transparent pl-3 aria-[current=true]:border-accent");
+const MOBILE_LINK_CLASS = cn(LINK_CLASS, "-ml-3.5 flex min-h-12 items-center border-l-2 border-transparent pl-3 aria-[current=true]:border-ink");
 const PANEL_TRANSITION = "duration-300 ease-out motion-reduce:transition-none";
 
 export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
@@ -86,7 +86,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
 
   return (
     <>
-      <header ref={headerRef} className="surface-ink sticky top-0 z-50 border-b border-on-ink/10">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-ink/10 bg-blue">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
           <BrandName name={brand} homeLabel={homeLabel} />
 
@@ -99,7 +99,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
               href={cvHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-accent px-4 font-sans text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent-soft hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-4 font-sans text-sm font-semibold text-paper transition-colors duration-200 hover:bg-ink-soft"
             >
               CV
               <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -132,7 +132,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
             <SectionLinks
               activeId={activeId}
               onNavigate={closeMenu}
-              className="mx-auto max-w-6xl border-t border-on-ink/10 px-5 py-3 font-sans text-lg font-semibold sm:px-8"
+              className="mx-auto max-w-6xl border-t border-ink/10 px-5 py-3 font-sans text-lg font-semibold sm:px-8"
               linkClassName={MOBILE_LINK_CLASS}
             />
           </nav>

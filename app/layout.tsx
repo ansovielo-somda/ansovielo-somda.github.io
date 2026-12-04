@@ -17,7 +17,7 @@ const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-
 
 export const metadata: Metadata = buildMetadata(profile, SITE_URL, process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION);
 
-export const viewport: Viewport = { themeColor: "#0a1f40" };
+export const viewport: Viewport = { themeColor: "#96bfe6" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

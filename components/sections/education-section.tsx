@@ -29,7 +29,7 @@ function DegreeItem({ degree }: { degree: Degree }) {
           <OrganisationLine organisation={degree.organisation} />
         </p>
         {(degree.honours ?? degree.funding) && (
-          <p className="mt-2 font-sans text-[0.95rem] font-semibold text-accent-strong">{degree.honours ?? degree.funding}</p>
+          <p className="mt-2 font-sans text-[0.95rem] font-semibold text-ink">{degree.honours ?? degree.funding}</p>
         )}
         <DegreeFacts degree={degree} />
       </div>
