@@ -40,7 +40,7 @@ export type ResearchWork = {
   timeframe: Timeframe;
   status?: string;
   coauthors?: LinkedName[];
-  supervisors?: string[];
+  supervisors?: LinkedName[];
   abstract?: string;
   award?: LinkedName;
 };
@@ -79,6 +79,7 @@ export type Degree = {
   rank?: ClassRank;
   gpa?: GradeAverage;
   funding?: string;
+  supervisors?: LinkedName[];
 };
 
 export type Language = { name: string; level: string };

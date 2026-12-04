@@ -46,8 +46,11 @@ describe("ResearchSection", () => {
     expect(screen.getByRole("link", { name: "Sam Coauthor" })).toHaveAttribute("href", "https://www.linkedin.com/in/sam-coauthor");
   });
 
-  it("names the supervisors and keeps the abstract folded until asked for", () => {
-    expect(screen.getByText(/Ada Lovelace and Alan Turing/)).toBeInTheDocument();
+  it("names the supervisors under a visible label and keeps the abstract folded until asked for", () => {
+    const thesis = screen.getByRole("heading", { level: 4, name: "Household Energy Choices" }).closest("article")!;
+    expect(within(thesis).getByRole("term")).toHaveTextContent("Supervisors");
+    expect(within(thesis).getByRole("definition")).toHaveTextContent("Ada Lovelace and Alan Turing");
+    expect(within(thesis).getByRole("link", { name: "Ada Lovelace" })).toHaveAttribute("href", "https://ada.example.org/");
     const abstract = screen.getByText("This thesis studies how households choose energy.");
     expect(abstract.closest("details")).not.toHaveAttribute("open");
   });
@@ -88,6 +91,12 @@ describe("EducationSection", () => {
     expect(screen.getByRole("heading", { level: 3, name: /M\.Sc\. Development Economics/ })).toBeInTheDocument();
     expect(screen.getByText(/University of Elsewhere/)).toBeInTheDocument();
     expect(screen.getByText("2023 – 2025")).toBeInTheDocument();
+  });
+
+  it("names the supervisors of a degree, with a link to their page when they have one", () => {
+    expect(screen.getByText("Supervisors")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ada Lovelace" })).toHaveAttribute("href", "https://ada.example.org/");
+    expect(screen.getByText("Alan Turing")).toBeInTheDocument();
   });
 
   it("brings out honours, rank and grade average", () => {

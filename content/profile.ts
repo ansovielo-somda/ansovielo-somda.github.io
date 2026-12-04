@@ -1,4 +1,4 @@
-import type { Organisation, Profile } from "@/lib/types";
+import type { LinkedName, Organisation, Profile } from "@/lib/types";
 import portraitImage from "@/assets/portrait-oval.webp";
 import graduationImage from "@/assets/graduation.webp";
 
@@ -25,6 +25,11 @@ const CLERMONT_AUVERGNE: Organisation = {
   },
   city: "Clermont-Ferrand",
 };
+
+const PHD_SUPERVISORS: LinkedName[] = [
+  { name: "Dorothée Charlier", url: "https://sites.google.com/site/dorotheecharlier/home" },
+  { name: "Anna Risch", url: "https://sites.google.com/view/annarisch" },
+];
 
 const F_AEE = { name: "French Association of Energy Economists (F‑AEE)", url: "https://www.faee.fr/en/" };
 
@@ -106,7 +111,7 @@ export const profile: Profile = {
           venue: "University of Savoie Mont Blanc, IREGE",
           timeframe: { from: { year: 2025 }, expectedEnd: { year: 2028 } },
           status: "In progress",
-          supervisors: ["Dorothée Charlier", "Anna Risch"],
+          supervisors: PHD_SUPERVISORS,
           abstract:
             "This project investigates energy sufficiency in the private residential sector, exploring how “bien vivre” (well-being) can coexist with reduced energy consumption. Using empirical and experimental approaches, I analyse the impact of behavioural nudges (consumption visualisation, social comparisons) and socio-economic structures (pricing and tax policies) on household decisions. The ultimate goal is to design public policy recommendations that harmonise long-term energy-efficient investments with the economic and social realities of households.",
         },
@@ -263,6 +268,7 @@ export const profile: Profile = {
       organisation: USMB,
       timeframe: { from: { year: 2025 }, expectedEnd: { year: 2028 } },
       funding: "Doctoral scholarship from ADEME & Solar Academy",
+      supervisors: PHD_SUPERVISORS,
     },
     {
       degree: "M.Sc.",

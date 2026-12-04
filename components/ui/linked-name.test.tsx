@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { LinkedName, OrganisationLine } from "./linked-name";
+import { LinkedName, LinkedNameList, OrganisationLine } from "./linked-name";
 
 describe("LinkedName", () => {
   it("links the name to its page in a new tab", () => {
@@ -27,5 +27,18 @@ describe("OrganisationLine", () => {
     expect(container).toHaveTextContent("University, Lab, Town");
     expect(screen.getByRole("link", { name: "University" })).toHaveAttribute("href", "https://u.example.edu/");
     expect(screen.getByRole("link", { name: "Lab" })).toHaveAttribute("href", "https://lab.example.edu/");
+  });
+});
+
+describe("LinkedNameList", () => {
+  it("writes names as A, B and C", () => {
+    const { container } = render(<LinkedNameList names={[{ name: "Ada" }, { name: "Alan", url: "https://alan.example.org/" }, { name: "Grace" }]} />);
+    expect(container).toHaveTextContent("Ada, Alan and Grace");
+    expect(screen.getByRole("link", { name: "Alan" })).toBeInTheDocument();
+  });
+
+  it("writes a single name on its own", () => {
+    const { container } = render(<LinkedNameList names={[{ name: "Ada" }]} />);
+    expect(container).toHaveTextContent(/^Ada$/);
   });
 });

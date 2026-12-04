@@ -4,18 +4,23 @@ import { formatTimeframe } from "@/lib/timeframe";
 import { Section } from "@/components/ui/section";
 import { DateLabel, GroupHeading } from "@/components/ui/item-label";
 import { LinkedName, LinkedNameList } from "@/components/ui/linked-name";
+import { LabeledValue } from "@/components/ui/labeled-value";
 
-function Credits({ work }: { work: ResearchWork }) {
-  if (!work.coauthors && !work.supervisors) return null;
+function Coauthors({ coauthors }: { coauthors: ResearchWork["coauthors"] }) {
+  if (!coauthors) return null;
   return (
     <p className="mt-1.5 font-serif text-[1.0625rem] text-ink-soft">
-      {work.coauthors && (
-        <>
-          With <LinkedNameList names={work.coauthors} />.{" "}
-        </>
-      )}
-      {work.supervisors && <>Supervised by {work.supervisors.join(" and ")}.</>}
+      With <LinkedNameList names={coauthors} />
     </p>
+  );
+}
+
+function Supervisors({ supervisors }: { supervisors: ResearchWork["supervisors"] }) {
+  if (!supervisors) return null;
+  return (
+    <dl className="mt-2">
+      <LabeledValue label="Supervisors" value={<LinkedNameList names={supervisors} />} />
+    </dl>
   );
 }
 
@@ -42,7 +47,8 @@ function ResearchEntry({ work }: { work: ResearchWork }) {
           <span className="font-serif text-[1.0625rem] italic text-ink-soft">{work.venue}</span>
           {work.status && <span className="label-wide text-accent-strong">{work.status}</span>}
         </p>
-        <Credits work={work} />
+        <Coauthors coauthors={work.coauthors} />
+        <Supervisors supervisors={work.supervisors} />
         {work.award && (
           <p className="mt-2 inline-flex items-center gap-2 font-display text-sm font-semibold text-accent-strong">
             <Award aria-hidden="true" className="size-4 shrink-0" />

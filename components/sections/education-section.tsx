@@ -2,25 +2,18 @@ import Image from "next/image";
 import type { Degree, Portrait } from "@/lib/types";
 import { ordinal } from "@/lib/ordinal";
 import { formatTimeframe } from "@/lib/timeframe";
-import { OrganisationLine } from "@/components/ui/linked-name";
+import { LinkedNameList, OrganisationLine } from "@/components/ui/linked-name";
+import { LabeledValue } from "@/components/ui/labeled-value";
 import { Section } from "@/components/ui/section";
 import { DateLabel } from "@/components/ui/item-label";
 
-function Figure({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-baseline gap-2">
-      <dt className="label-wide text-ink-soft">{label}</dt>
-      <dd className="figure text-base font-semibold text-ink">{value}</dd>
-    </div>
-  );
-}
-
-function DegreeFigures({ degree: { rank, gpa } }: { degree: Degree }) {
-  if (!rank && !gpa) return null;
+function DegreeFacts({ degree: { supervisors, rank, gpa } }: { degree: Degree }) {
+  if (!supervisors && !rank && !gpa) return null;
   return (
     <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
-      {rank && <Figure label="Rank" value={`${ordinal(rank.position)} of ${rank.cohort}`} />}
-      {gpa && <Figure label="GPA" value={`${gpa.score.toFixed(2)}/${gpa.scale}`} />}
+      {supervisors && <LabeledValue label="Supervisors" value={<LinkedNameList names={supervisors} />} />}
+      {rank && <LabeledValue label="Rank" value={`${ordinal(rank.position)} of ${rank.cohort}`} isFigure />}
+      {gpa && <LabeledValue label="GPA" value={`${gpa.score.toFixed(2)}/${gpa.scale}`} isFigure />}
     </dl>
   );
 }
@@ -38,7 +31,7 @@ function DegreeItem({ degree }: { degree: Degree }) {
         {(degree.honours ?? degree.funding) && (
           <p className="mt-2 font-display text-[0.95rem] font-semibold text-accent-strong">{degree.honours ?? degree.funding}</p>
         )}
-        <DegreeFigures degree={degree} />
+        <DegreeFacts degree={degree} />
       </div>
       <DateLabel className="order-first sm:order-none">{formatTimeframe(degree.timeframe)}</DateLabel>
     </li>
