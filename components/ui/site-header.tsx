@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { splitFamilyName } from "@/lib/person-name";
 import { SECTIONS, type SectionId } from "@/lib/sections";
 import { cn } from "@/lib/utils";
@@ -97,10 +97,12 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
           <div className="flex items-center gap-1">
             <a
               href={cvHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent px-4 font-sans text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent-soft hover:text-ink"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-accent px-4 font-sans text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent-soft hover:text-ink"
             >
-              <Download aria-hidden="true" className="size-4" />
               CV
+              <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
             <button
               ref={menuButtonRef}

@@ -16,7 +16,7 @@ describe("SiteHeader", () => {
     expect(hrefs).toEqual(SECTIONS.map(({ id }) => `#${id}`));
   });
 
-  it("offers the CV as a download", () => {
+  it("links the CV", () => {
     renderHeader();
     const cvLinks = screen.getAllByRole("link", { name: /CV/ });
     expect(cvLinks[0]).toHaveAttribute("href", "/cv.pdf");

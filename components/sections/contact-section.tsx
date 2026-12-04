@@ -1,4 +1,4 @@
-import { Download, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import type { Contact } from "@/lib/types";
 import { Section } from "@/components/ui/section";
 import { LinkedInLogo } from "@/components/ui/linkedin-logo";
@@ -29,9 +29,9 @@ export function ContactSection({ contact }: { contact: Contact }) {
           </a>
         </li>
         <li>
-          <a href={contact.cvUrl} className={SECONDARY_LINK_CLASS}>
-            Download CV (PDF)
-            <Download aria-hidden="true" className="size-4" />
+          <a href={contact.cvUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY_LINK_CLASS}>
+            View CV (PDF)
+            <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
         </li>
       </ul>
