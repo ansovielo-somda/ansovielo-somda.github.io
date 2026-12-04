@@ -12,7 +12,7 @@ function AwardItem({ award }: { award: Award }) {
         <span>{formatTimeframe(award.timeframe)}</span>
         {award.amount && <span className="font-semibold text-accent-soft">{award.amount}</span>}
       </p>
-      <h3 className="mt-2 text-balance font-display text-[1.4rem] font-bold leading-tight [font-stretch:85%] sm:text-[1.6rem]">{award.title}</h3>
+      <h3 className="mt-2 text-balance font-serif text-[1.4rem] font-semibold leading-tight sm:text-[1.6rem]">{award.title}</h3>
       <p className="mt-1.5 font-serif text-[1.0625rem] text-on-ink-soft">
         {award.issuers.map((issuer, index) => (
           <span key={issuer.name}>
@@ -26,7 +26,7 @@ function AwardItem({ award }: { award: Award }) {
           href={award.announcement}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-display text-sm font-semibold text-accent-soft transition-colors duration-200 hover:text-on-ink"
+          className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-accent-soft transition-colors duration-200 hover:text-on-ink"
         >
           Read the announcement
           <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -56,7 +56,7 @@ export function AwardsSection({ awards, talks }: { awards: Award[]; talks: Talk[
         ))}
       </ul>
 
-      <h3 className="label-wide mt-10 text-accent-soft">Talks &amp; conferences</h3>
+      <h3 className="label-caps mt-10 text-accent-soft">Talks &amp; conferences</h3>
       <ul className="mt-2 border-b border-on-ink/20">
         {talks.map((talk) => (
           <TalkItem key={`${talk.event}-${talk.organiser}`} talk={talk} />

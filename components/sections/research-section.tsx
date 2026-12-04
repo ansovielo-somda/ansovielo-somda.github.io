@@ -27,7 +27,7 @@ function Supervisors({ supervisors }: { supervisors: ResearchWork["supervisors"]
 function Abstract({ text }: { text: string }) {
   return (
     <details className="group mt-3 max-w-[65ch]">
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-display text-sm font-semibold text-accent-strong [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-sans text-sm font-semibold text-accent-strong [&::-webkit-details-marker]:hidden">
         <span aria-hidden="true" className="figure inline-block transition-transform duration-200 group-open:rotate-90">
           ›
         </span>
@@ -45,12 +45,12 @@ function ResearchEntry({ work }: { work: ResearchWork }) {
         <h4 className="text-pretty font-serif text-xl font-semibold leading-snug sm:text-[1.4rem] sm:leading-snug">{work.title}</h4>
         <p className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-serif text-[1.0625rem] italic text-ink-soft">{work.venue}</span>
-          {work.status && <span className="label-wide text-accent-strong">{work.status}</span>}
+          {work.status && <span className="label-caps text-accent-strong">{work.status}</span>}
         </p>
         <Coauthors coauthors={work.coauthors} />
         <Supervisors supervisors={work.supervisors} />
         {work.award && (
-          <p className="mt-2 inline-flex items-center gap-2 font-display text-sm font-semibold text-accent-strong">
+          <p className="mt-2 inline-flex items-center gap-2 font-sans text-sm font-semibold text-accent-strong">
             <Award aria-hidden="true" className="size-4 shrink-0" />
             <LinkedName value={work.award} />
           </p>

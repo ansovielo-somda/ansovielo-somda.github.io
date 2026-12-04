@@ -17,7 +17,7 @@ export function Section({ id, tone = "light", aside, children }: SectionProps) {
           <p aria-hidden="true" className={cn("figure text-sm font-semibold", isDark ? "text-accent-soft" : "text-accent-strong")}>
             {number}
           </p>
-          <h2 id={`${id}-title`} className="mt-1 font-display text-[2.5rem] font-extrabold uppercase leading-[0.95] [font-stretch:75%] sm:text-5xl lg:text-[2.6rem]">
+          <h2 id={`${id}-title`} className="mt-1 font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] sm:text-[2.6rem] lg:text-[2.4rem]">
             {label}
           </h2>
           {aside && <div className="mt-5 lg:mt-8">{aside}</div>}

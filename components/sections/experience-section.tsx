@@ -8,7 +8,7 @@ function PositionItem({ position }: { position: Position }) {
   return (
     <li className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-8">
       <div>
-        <h3 className="font-display text-xl font-bold leading-snug sm:text-[1.4rem]">{position.role}</h3>
+        <h3 className="font-serif text-xl font-semibold leading-snug sm:text-[1.4rem]">{position.role}</h3>
         <p className="mt-1 font-serif text-[1.0625rem] text-ink-soft">
           <OrganisationLine organisation={position.organisation} />
         </p>

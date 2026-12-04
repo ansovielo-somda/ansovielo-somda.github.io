@@ -7,8 +7,8 @@ type LabeledValueProps = { label: string; value: ReactNode; isFigure?: boolean }
 export function LabeledValue({ label, value, isFigure }: LabeledValueProps) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-2">
-      <dt className="label-wide text-ink-soft">{label}</dt>
-      <dd className={cn("text-base font-semibold text-ink", isFigure ? "figure" : "font-display")}>{value}</dd>
+      <dt className="label-caps text-ink-soft">{label}</dt>
+      <dd className={cn("text-base font-semibold text-ink", isFigure ? "figure" : "font-sans")}>{value}</dd>
     </div>
   );
 }

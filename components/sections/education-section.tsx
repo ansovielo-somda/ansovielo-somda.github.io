@@ -22,14 +22,14 @@ function DegreeItem({ degree }: { degree: Degree }) {
   return (
     <li className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-8">
       <div>
-        <h3 className="font-display text-xl font-bold leading-snug sm:text-[1.4rem]">
+        <h3 className="font-serif text-xl font-semibold leading-snug sm:text-[1.4rem]">
           {degree.degree} {degree.field}
         </h3>
         <p className="mt-1 font-serif text-[1.0625rem] text-ink-soft">
           <OrganisationLine organisation={degree.organisation} />
         </p>
         {(degree.honours ?? degree.funding) && (
-          <p className="mt-2 font-display text-[0.95rem] font-semibold text-accent-strong">{degree.honours ?? degree.funding}</p>
+          <p className="mt-2 font-sans text-[0.95rem] font-semibold text-accent-strong">{degree.honours ?? degree.funding}</p>
         )}
         <DegreeFacts degree={degree} />
       </div>
@@ -42,7 +42,7 @@ function GraduationFigure({ photo }: { photo: Portrait }) {
   return (
     <figure className="flex items-end gap-4 lg:block">
       <Image src={photo.image} alt={photo.alt} sizes="(min-width: 1024px) 13rem, 6rem" className="h-auto w-24 shrink-0 rounded-sm lg:w-full" />
-      {photo.caption && <figcaption className="font-display text-sm leading-snug text-ink-soft lg:mt-3">{photo.caption}</figcaption>}
+      {photo.caption && <figcaption className="font-sans text-sm leading-snug text-ink-soft lg:mt-3">{photo.caption}</figcaption>}
     </figure>
   );
 }

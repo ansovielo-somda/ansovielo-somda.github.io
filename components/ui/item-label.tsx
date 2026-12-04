@@ -11,7 +11,7 @@ export function DateLabel({ children, className }: { children: ReactNode; classN
 /** Small capitalised heading that names a group of items. */
 export function GroupHeading({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <h3 className={cn("label-wide text-accent-strong", className)}>
+    <h3 className={cn("label-caps text-accent-strong", className)}>
       {children}
     </h3>
   );

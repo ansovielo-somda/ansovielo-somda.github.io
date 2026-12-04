@@ -25,28 +25,26 @@
   }
 }
 
-/* Type roles: display (Archivo) for names, titles and labels; serif for reading; mono only for figures. */
+/* Type roles, two cuts of one superfamily drawn to work together:
+   serif (Source Serif 4) for the name, titles and reading; sans (Source Sans 3) for navigation, labels and figures. */
 @theme inline {
-  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-sans: var(--font-source-sans), "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 }
 
-/* Small capitalised label in Archivo's widest cut, the counterpoint to the condensed titles. */
-@utility label-wide {
-  font-family: var(--font-display);
+/* Small capitalised label above or beside a value. */
+@utility label-caps {
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
-  font-stretch: 125%;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 /* Figures: dates, ranks, grades and amounts line up like a data table. */
 @utility figure {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Dark band: light text, and a focus ring that stays visible on the dark background. */

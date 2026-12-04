@@ -14,13 +14,13 @@ export function ContactSection({ contact, cvHref }: { contact: Contact; cvHref: 
 
       <a
         href={`mailto:${contact.email}`}
-        className="mt-7 inline-flex max-w-full items-center gap-3 break-all font-display text-xl font-bold text-accent-soft underline decoration-2 underline-offset-8 transition-colors duration-200 hover:text-on-ink sm:text-3xl lg:text-4xl"
+        className="mt-7 inline-flex max-w-full items-center gap-3 break-all font-sans text-xl font-semibold text-accent-soft underline decoration-2 underline-offset-8 transition-colors duration-200 hover:text-on-ink sm:text-3xl lg:text-4xl"
       >
         <Mail aria-hidden="true" className="size-6 shrink-0 sm:size-8" />
         {contact.email}
       </a>
 
-      <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-2 font-display text-lg font-semibold">
+      <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-2 font-sans text-lg font-semibold">
         <li>
           <a href={contact.linkedin} target="_blank" rel="me noopener noreferrer" className={SECONDARY_LINK_CLASS}>
             LinkedIn

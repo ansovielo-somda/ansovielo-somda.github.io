@@ -76,19 +76,19 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
     <>
       <header ref={headerRef} className="surface-ink sticky top-0 z-50 border-b border-on-ink/10">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-          <a href="#top" aria-label={homeLabel} className="font-display text-lg font-extrabold uppercase tracking-wide [font-stretch:80%]">
+          <a href="#top" aria-label={homeLabel} className="font-serif text-xl font-semibold">
             {brand}
           </a>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <SectionLinks activeId={activeId} className="flex gap-7 font-display text-[0.95rem] font-medium" linkClassName={DESKTOP_LINK_CLASS} />
+            <SectionLinks activeId={activeId} className="flex gap-7 font-sans text-[0.95rem] font-medium" linkClassName={DESKTOP_LINK_CLASS} />
           </nav>
 
           <div className="flex items-center gap-1">
             <a
               href={cvHref}
               download
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent px-4 font-display text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent-soft hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent px-4 font-sans text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent-soft hover:text-ink"
             >
               <Download aria-hidden="true" className="size-4" />
               CV
@@ -99,7 +99,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex min-h-11 items-center gap-2 px-3 font-display text-sm font-semibold lg:hidden"
+              className="inline-flex min-h-11 items-center gap-2 px-3 font-sans text-sm font-semibold lg:hidden"
             >
               {isMenuOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
               Menu
@@ -121,7 +121,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
             <SectionLinks
               activeId={activeId}
               onNavigate={closeMenu}
-              className="mx-auto max-w-6xl border-t border-on-ink/10 px-5 py-3 font-display text-lg font-semibold sm:px-8"
+              className="mx-auto max-w-6xl border-t border-on-ink/10 px-5 py-3 font-sans text-lg font-semibold sm:px-8"
               linkClassName={MOBILE_LINK_CLASS}
             />
           </nav>

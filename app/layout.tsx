@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Archivo, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { profile } from "@/content/profile";
 import { buildMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   axes: ["opsz"],
@@ -14,7 +13,7 @@ const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   display: "swap",
 });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
+const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans", display: "swap" });
 
 export const metadata: Metadata = buildMetadata(profile, SITE_URL, process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION);
 
@@ -22,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#0a1f40" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${sourceSerif.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${sourceSerif.variable} ${sourceSans.variable}`}>
       <body>{children}</body>
     </html>
   );

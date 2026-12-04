@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/section";
 function Fact({ term, children }: { term: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="label-wide text-accent-strong">{term}</dt>
+      <dt className="label-caps text-accent-strong">{term}</dt>
       <dd className="mt-2 font-serif text-[1.0625rem] leading-relaxed">{children}</dd>
     </div>
   );

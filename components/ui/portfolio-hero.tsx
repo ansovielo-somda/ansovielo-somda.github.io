@@ -52,7 +52,7 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
       <h1
         id="hero-title"
         aria-label={profile.name.display}
-        className="text-center font-display text-[length:clamp(3.6rem,min(17.5vw,22svh),13.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-accent-soft [font-stretch:62%]"
+        className="text-center font-serif text-[length:clamp(3rem,min(15vw,19svh),11rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-accent-soft"
       >
         <NameLine>
           <BlurLetters text={lineAbove} />
@@ -76,7 +76,7 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
 
       <a
         href="#about"
-        className="absolute bottom-5 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 px-3 font-display text-sm font-semibold text-on-ink-soft transition-colors duration-200 hover:text-on-ink"
+        className="absolute bottom-5 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 px-3 font-sans text-sm font-semibold text-on-ink-soft transition-colors duration-200 hover:text-on-ink"
       >
         Discover the portfolio
         <ArrowDown aria-hidden="true" className="size-4" />

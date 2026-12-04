@@ -21,7 +21,7 @@ export default function Home() {
       <StructuredData data={buildProfilePageJsonLd(profile, SITE_URL)} />
       <a
         href="#main"
-        className="sr-only z-[60] bg-white px-4 py-3 font-display font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[60] bg-white px-4 py-3 font-sans font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
