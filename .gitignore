@@ -6,3 +6,7 @@ next-env.d.ts
 target/
 .metrics/
 .env*.local
+
+# Local Claude Code preview settings; only .claude/skills is shared
+.claude/launch.json
+.claude/settings.local.json
