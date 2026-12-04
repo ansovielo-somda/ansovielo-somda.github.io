@@ -1,7 +1,7 @@
 import { Download, Mail } from "lucide-react";
 import type { Contact } from "@/lib/types";
 import { Section } from "@/components/ui/section";
-import { LinkedInIcon } from "@/components/ui/linkedin-icon";
+import { LinkedInLogo } from "@/components/ui/linkedin-logo";
 
 const SECONDARY_LINK_CLASS =
   "inline-flex min-h-11 items-center gap-2 underline decoration-on-ink/40 decoration-1 underline-offset-[6px] transition-colors duration-200 hover:decoration-accent";
@@ -24,7 +24,7 @@ export function ContactSection({ contact, cvHref }: { contact: Contact; cvHref: 
       <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-2 font-sans text-lg font-semibold">
         <li>
           <a href={contact.linkedin} target="_blank" rel="me noopener noreferrer" className={SECONDARY_LINK_CLASS}>
-            <LinkedInIcon className="size-5 shrink-0" />
+            <LinkedInLogo className="size-5 shrink-0" />
             LinkedIn
           </a>
         </li>
