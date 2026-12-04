@@ -6,7 +6,7 @@ import { LinkedInLogo } from "@/components/ui/linkedin-logo";
 const SECONDARY_LINK_CLASS =
   "inline-flex min-h-11 items-center gap-2 underline decoration-on-ink/40 decoration-1 underline-offset-[6px] transition-colors duration-200 hover:decoration-accent";
 
-export function ContactSection({ contact, cvHref }: { contact: Contact; cvHref: string }) {
+export function ContactSection({ contact }: { contact: Contact }) {
   return (
     <Section id="contact" tone="dark">
       <p className="max-w-[38ch] text-pretty font-serif text-xl leading-snug sm:text-[1.75rem] sm:leading-snug">
@@ -29,7 +29,7 @@ export function ContactSection({ contact, cvHref }: { contact: Contact; cvHref: 
           </a>
         </li>
         <li>
-          <a href={cvHref} download className={SECONDARY_LINK_CLASS}>
+          <a href={contact.cvUrl} className={SECONDARY_LINK_CLASS}>
             Download CV (PDF)
             <Download aria-hidden="true" className="size-4" />
           </a>

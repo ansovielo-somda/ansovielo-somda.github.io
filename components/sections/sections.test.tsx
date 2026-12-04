@@ -112,9 +112,9 @@ describe("EducationSection", () => {
 
 describe("ContactSection", () => {
   it("gives the e-mail address, LinkedIn profile and CV", () => {
-    render(<ContactSection contact={profileFixture.contact} cvHref="/cv.pdf" />);
+    render(<ContactSection contact={profileFixture.contact} />);
     expect(screen.getByRole("link", { name: /jane@example\.org/ })).toHaveAttribute("href", "mailto:jane@example.org");
     expect(screen.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/jane-doe/");
-    expect(screen.getByRole("link", { name: /CV/ })).toHaveAttribute("href", "/cv.pdf");
+    expect(screen.getByRole("link", { name: /CV/ })).toHaveAttribute("href", "https://files.example.org/jane-doe-cv.pdf");
   });
 });

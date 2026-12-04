@@ -1,5 +1,5 @@
 import { profile } from "@/content/profile";
-import { SITE_URL, withBasePath } from "@/lib/site-config";
+import { SITE_URL } from "@/lib/site-config";
 import { buildProfilePageJsonLd } from "@/lib/structured-data";
 import { StructuredData } from "@/components/ui/structured-data";
 import { CursorTrail } from "@/components/ui/cursor-trail";
@@ -14,8 +14,6 @@ import { EducationSection } from "@/components/sections/education-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
 export default function Home() {
-  const cvHref = withBasePath(profile.contact.cvPath);
-
   return (
     <>
       <StructuredData data={buildProfilePageJsonLd(profile, SITE_URL)} />
@@ -25,7 +23,7 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <SiteHeader brand={profile.name.display} homeLabel={`${profile.name.display}, back to top`} cvHref={cvHref} />
+      <SiteHeader brand={profile.name.display} homeLabel={`${profile.name.display}, back to top`} cvHref={profile.contact.cvUrl} />
       <main id="main">
         <PortfolioHero profile={profile} />
         <AboutSection profile={profile} />
@@ -33,7 +31,7 @@ export default function Home() {
         <AwardsSection awards={profile.awards} talks={profile.talks} />
         <ExperienceSection experience={profile.experience} />
         <EducationSection education={profile.education} graduationPhoto={profile.graduationPhoto} />
-        <ContactSection contact={profile.contact} cvHref={cvHref} />
+        <ContactSection contact={profile.contact} />
       </main>
       <SiteFooter name={profile.name.display} />
       <CursorTrail />

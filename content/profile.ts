@@ -99,7 +99,9 @@ export const profile: Profile = {
     email: "ansovielo.somda@univ-smb.fr",
     linkedin: "https://www.linkedin.com/in/ansovielo-christopher-somda/",
     website: "https://sites.google.com/view/ansovielo-christopher-somda",
-    cvPath: "/Ansovielo-Christopher-Somda-CV.pdf",
+    // dl=1 makes Dropbox send the PDF itself rather than its preview page, as the "Download CV" links promise.
+    cvUrl:
+      "https://www.dropbox.com/scl/fi/doehm6yx2y38fkbyz2s73/CV_Ansovielo_Christopher_SOMDA.pdf?rlkey=67n4xi807p4enip8njcj9u92f&st=hh6zs8jx&e=1&dl=1",
   },
   research: [
     {

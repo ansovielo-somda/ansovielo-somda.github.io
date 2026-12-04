@@ -35,7 +35,7 @@ export const profileFixture: Profile = {
     email: "jane@example.org",
     linkedin: "https://www.linkedin.com/in/jane-doe/",
     website: "https://sites.google.com/view/jane-doe",
-    cvPath: "/jane-doe-cv.pdf",
+    cvUrl: "https://files.example.org/jane-doe-cv.pdf",
   },
   research: [
     {

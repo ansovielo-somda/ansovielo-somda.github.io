@@ -88,7 +88,7 @@ export type Contact = {
   email: string;
   linkedin: string;
   website: string;
-  cvPath: string;
+  cvUrl: string;
 };
 
 export type Seo = { title: string; description: string };

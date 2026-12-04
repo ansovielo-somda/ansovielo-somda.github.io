@@ -97,7 +97,6 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
           <div className="flex items-center gap-1">
             <a
               href={cvHref}
-              download
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent px-4 font-sans text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent-soft hover:text-ink"
             >
               <Download aria-hidden="true" className="size-4" />
