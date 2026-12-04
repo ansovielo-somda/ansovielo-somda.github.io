@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vitest/config";
+import { configDefaults, defineConfig, type Plugin } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 
@@ -20,6 +20,8 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./tests/setup.ts"],
+    // Mutation workers and metrics hold copies of the project; never collect tests from them.
+    exclude: [...configDefaults.exclude, "target/**", ".metrics/**", "out/**", ".next/**"],
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov", "json"],
