@@ -1,24 +1,18 @@
 import type { ReactNode } from "react";
-import { describeSection, type SectionId } from "@/lib/sections";
+import { sectionLabel, type SectionId } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 /** aside: a figure shown in the margin under the title on wide screens. */
 type SectionProps = { id: SectionId; tone?: "light" | "dark"; aside?: ReactNode; children: ReactNode };
 
-/** A numbered section with its title in the margin, like the sections of a working paper. */
+/** A section with its title in the margin, like the sections of a working paper. */
 export function Section({ id, tone = "light", aside, children }: SectionProps) {
-  const { label, number } = describeSection(id);
-  const isDark = tone === "dark";
-
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("py-12 sm:py-16", isDark && "surface-ink")}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("py-12 sm:py-16", tone === "dark" && "surface-ink")}>
       <div className="mx-auto grid max-w-6xl gap-6 px-5 sm:gap-8 sm:px-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
         <header className="lg:sticky lg:top-28 lg:self-start">
-          <p aria-hidden="true" className={cn("figure text-sm font-semibold", isDark ? "text-accent-soft" : "text-accent-strong")}>
-            {number}
-          </p>
-          <h2 id={`${id}-title`} className="mt-1 font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] sm:text-[2.6rem] lg:text-[2.4rem]">
-            {label}
+          <h2 id={`${id}-title`} className="font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] sm:text-[2.6rem] lg:text-[2.4rem]">
+            {sectionLabel(id)}
           </h2>
           {aside && <div className="mt-5 lg:mt-8">{aside}</div>}
         </header>

@@ -1,4 +1,4 @@
-/** Page sections in reading order: the navigation, anchors and section numbers all come from here. */
+/** Page sections in reading order: the navigation, anchors and section titles all come from here. */
 export const SECTIONS = [
   { id: "about", label: "About" },
   { id: "research", label: "Research" },
@@ -10,7 +10,7 @@ export const SECTIONS = [
 
 export type SectionId = (typeof SECTIONS)[number]["id"];
 
-export function describeSection(id: SectionId) {
+export function sectionLabel(id: SectionId): string {
   const index = SECTIONS.findIndex((section) => section.id === id);
-  return { label: SECTIONS[index].label, number: String(index + 1).padStart(2, "0") };
+  return SECTIONS[index].label;
 }

@@ -32,6 +32,10 @@ describe("Home page", () => {
     }
   });
 
+  it("titles each section by name alone, without a number", () => {
+    expect(screen.queryAllByText(/^0\d$/)).toHaveLength(0);
+  });
+
   it("publishes the ProfilePage structured data", () => {
     const script = document.querySelector('script[type="application/ld+json"]');
     expect(JSON.parse(script!.textContent!)["@type"]).toBe("ProfilePage");
