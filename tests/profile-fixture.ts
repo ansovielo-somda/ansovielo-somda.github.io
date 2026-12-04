@@ -15,7 +15,6 @@ export const profileFixture: Profile = {
   seo: { title: "Jane Q. Doe — Energy Economist", description: "Jane Q. Doe, PhD candidate in energy economics." },
   headline: "PhD candidate in energy economics",
   tagline: "Studying household energy demand.",
-  highlight: "Best Thesis Award 2025",
   bio: ["I study energy.", "I trained in economics."],
   portrait: { image, alt: "Portrait of Jane Q. Doe" },
   graduationPhoto: { image, alt: "Jane Q. Doe at graduation", caption: "Graduation day." },

@@ -98,7 +98,6 @@ export type Profile = {
   seo: Seo;
   headline: string;
   tagline: string;
-  highlight: string;
   bio: string[];
   portrait: Portrait;
   graduationPhoto: Portrait;

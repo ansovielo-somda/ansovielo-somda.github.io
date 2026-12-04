@@ -17,9 +17,8 @@ describe("PortfolioHero", () => {
     expect(screen.getByAltText("Portrait of Jane Q. Doe")).toBeInTheDocument();
   });
 
-  it("states the role and the main distinction", () => {
+  it("states the role", () => {
     expect(screen.getByText("Studying household energy demand.")).toBeInTheDocument();
-    expect(screen.getByText("Best Thesis Award 2025")).toBeInTheDocument();
   });
 
   it("leads on to the About section", () => {

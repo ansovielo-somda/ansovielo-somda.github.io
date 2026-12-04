@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Award } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import type { Portrait, Profile } from "@/lib/types";
 import { BlurLetters, staggerDelay } from "./blur-text";
 
@@ -53,13 +53,12 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
         </span>
       </h1>
 
-      <div className="mt-9 max-w-2xl text-center motion-safe:animate-blur-in" style={introDelay}>
-        <p className="text-balance font-serif text-lg leading-relaxed text-on-ink sm:text-xl">{profile.tagline}</p>
-        <p className="mt-5 inline-flex items-start gap-2 text-left font-display text-sm font-semibold text-accent-soft sm:text-base">
-          <Award aria-hidden="true" className="mt-0.5 size-4 shrink-0 sm:size-5" />
-          <span>{profile.highlight}</span>
-        </p>
-      </div>
+      <p
+        className="mt-9 max-w-2xl text-balance text-center font-serif text-lg leading-relaxed text-on-ink motion-safe:animate-blur-in sm:text-xl"
+        style={introDelay}
+      >
+        {profile.tagline}
+      </p>
 
       <a
         href="#about"

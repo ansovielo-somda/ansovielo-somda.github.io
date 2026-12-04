@@ -59,7 +59,6 @@ export const profile: Profile = {
   headline: "PhD Candidate in Energy Economics",
   tagline:
     "PhD candidate in energy economics at the University of Savoie Mont Blanc, researching household energy flexibility, decarbonisation and climate policy.",
-  highlight: "Best Master’s Thesis Award, French Association of Energy Economists (2025)",
   bio: [
     "I am a PhD candidate in energy economics at the University of Savoie Mont Blanc (IREGE, Annecy). My dissertation analyses the behavioural and economic incentives behind household energy flexibility.",
     "My research sits at the crossroads of energy and environmental economics, climate and energy policy evaluation, and applied microeconometrics. My doctorate is funded by ADEME, the French Agency for Ecological Transition, and Solar Academy. I also work as a research engineer at IAE Savoie Mont Blanc.",
