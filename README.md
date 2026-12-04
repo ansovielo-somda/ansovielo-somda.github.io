@@ -19,13 +19,14 @@ npm run build   # site statique dans out/
 
 ## Modifier le site avec Claude
 
-Le dossier [`.claude/skills/`](.claude/skills/) contient les quatre skills utilisés pour construire le site :
+Le dossier [`.claude/skills/`](.claude/skills/) contient les cinq skills utilisés pour construire le site :
 
 | Skill | Rôle |
 | --- | --- |
 | `selfmade-web-designer` | Direction artistique, système visuel, structure de page |
 | `avoid-web-design-slop` | Chasse aux choix génériques et contrôle du rendu avant livraison |
 | `ui-ux-product-design` | Parcours, interactions, lisibilité, lois UX appliquées |
+| `ui-ux-laws` | Lois UX et principes de composition, avec une check-list à passer sur le rendu avant de livrer |
 | `ub-mode` | Méthode de développement : tests d'abord, petites étapes, code propre |
 
 **Avec Claude Code** : ouvrir Claude Code dans le dossier du projet. Les skills de `.claude/skills/` sont chargés automatiquement, sans installation.
