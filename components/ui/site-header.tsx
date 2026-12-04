@@ -2,19 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { Download, Menu, X } from "lucide-react";
-import { SECTIONS } from "@/lib/sections";
+import { SECTIONS, type SectionId } from "@/lib/sections";
 import { cn } from "@/lib/utils";
+import { useActiveSection } from "./use-active-section";
 
 type SiteHeaderProps = { brand: string; homeLabel: string; cvHref: string };
 
-type SectionLinksProps = { onNavigate?: () => void; className: string; linkClassName: string };
+type SectionLinksProps = { activeId: SectionId | null; onNavigate?: () => void; className: string; linkClassName: string };
 
-function SectionLinks({ onNavigate, className, linkClassName }: SectionLinksProps) {
+function SectionLinks({ activeId, onNavigate, className, linkClassName }: SectionLinksProps) {
   return (
     <ul className={className}>
       {SECTIONS.map(({ id, label }) => (
         <li key={id}>
-          <a href={`#${id}`} onClick={onNavigate} className={linkClassName}>
+          <a href={`#${id}`} onClick={onNavigate} aria-current={id === activeId ? "true" : undefined} className={linkClassName}>
             {label}
           </a>
         </li>
@@ -49,13 +50,20 @@ function useDismiss({ isOpen, container, onEscape, onOutsidePress }: DismissOpti
   }, [isOpen, container, onEscape, onOutsidePress]);
 }
 
-const LINK_CLASS = "transition-colors duration-200 hover:text-accent-soft";
+const LINK_CLASS = "transition-colors duration-200 hover:text-accent-soft aria-[current=true]:text-accent-soft";
+// The current section is marked by a bar as well as a colour, so it never relies on colour alone.
+const DESKTOP_LINK_CLASS = cn(
+  LINK_CLASS,
+  "relative py-1 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none",
+);
+const MOBILE_LINK_CLASS = cn(LINK_CLASS, "-ml-3.5 flex min-h-12 items-center border-l-2 border-transparent pl-3 aria-[current=true]:border-accent");
 const PANEL_TRANSITION = "duration-300 ease-out motion-reduce:transition-none";
 
 export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const activeId = useActiveSection();
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
   const closeMenuAndRefocus = useCallback(() => {
@@ -73,7 +81,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
           </a>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <SectionLinks className="flex gap-7 font-display text-[0.95rem] font-medium" linkClassName={LINK_CLASS} />
+            <SectionLinks activeId={activeId} className="flex gap-7 font-display text-[0.95rem] font-medium" linkClassName={DESKTOP_LINK_CLASS} />
           </nav>
 
           <div className="flex items-center gap-1">
@@ -111,9 +119,10 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
         >
           <nav id="mobile-menu" aria-label="Mobile" className="overflow-hidden">
             <SectionLinks
+              activeId={activeId}
               onNavigate={closeMenu}
               className="mx-auto max-w-6xl border-t border-on-ink/10 px-5 py-3 font-display text-lg font-semibold sm:px-8"
-              linkClassName={cn(LINK_CLASS, "flex min-h-12 items-center")}
+              linkClassName={MOBILE_LINK_CLASS}
             />
           </nav>
         </div>

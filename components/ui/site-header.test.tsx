@@ -1,7 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SiteHeader } from "./site-header";
-import { SECTIONS } from "@/lib/sections";
+import { SECTIONS, type SectionId } from "@/lib/sections";
 
 function renderHeader() {
   render(<SiteHeader brand="J. Q. Doe" homeLabel="Jane Q. Doe, back to top" cvHref="/cv.pdf" />);
@@ -65,5 +65,51 @@ describe("SiteHeader", () => {
     const mobileNav = screen.getByRole("navigation", { name: "Mobile" });
     await userEvent.click(within(mobileNav).getByRole("link", { name: "Research" }));
     expect(menuButton).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+describe("SiteHeader current section", () => {
+  const FAR_BELOW = 5000;
+  let tops: Partial<Record<SectionId, number>> = {};
+
+  // jsdom lays nothing out: each section reports the top edge the test gives it, on a long page.
+  beforeEach(() => {
+    SECTIONS.forEach(({ id }) => {
+      const section = document.createElement("section");
+      section.id = id;
+      section.getBoundingClientRect = () => ({ top: tops[id] ?? FAR_BELOW }) as DOMRect;
+      document.body.appendChild(section);
+    });
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 20000 });
+  });
+
+  afterEach(() => {
+    SECTIONS.forEach(({ id }) => document.getElementById(id)?.remove());
+    Reflect.deleteProperty(document.documentElement, "scrollHeight");
+    tops = {};
+  });
+
+  const linkIn = (navigation: string, name: string) =>
+    within(screen.getByRole("navigation", { name: navigation })).getByRole("link", { name });
+
+  it("marks no section while the hero is on screen", () => {
+    renderHeader();
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    within(nav).getAllByRole("link").forEach((link) => expect(link).not.toHaveAttribute("aria-current"));
+  });
+
+  it("marks the section being read in both navigations and follows the scroll", async () => {
+    tops = { about: -900, research: 120 };
+    const { menuButton } = renderHeader();
+    expect(linkIn("Main", "Research")).toHaveAttribute("aria-current", "true");
+    expect(linkIn("Main", "About")).not.toHaveAttribute("aria-current");
+
+    tops = { about: -2000, research: -1000, awards: 100 };
+    fireEvent.scroll(window);
+    await waitFor(() => expect(linkIn("Main", "Awards & impact")).toHaveAttribute("aria-current", "true"));
+    expect(linkIn("Main", "Research")).not.toHaveAttribute("aria-current");
+
+    await userEvent.click(menuButton);
+    expect(linkIn("Mobile", "Awards & impact")).toHaveAttribute("aria-current", "true");
   });
 });
