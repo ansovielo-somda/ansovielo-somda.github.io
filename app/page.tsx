@@ -25,7 +25,7 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <SiteHeader brand={profile.name.short} homeLabel={`${profile.name.display}, back to top`} cvHref={cvHref} />
+      <SiteHeader brand={profile.name.display} homeLabel={`${profile.name.display}, back to top`} cvHref={cvHref} />
       <main id="main">
         <PortfolioHero profile={profile} />
         <AboutSection profile={profile} />

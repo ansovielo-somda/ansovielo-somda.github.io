@@ -22,7 +22,6 @@ export type HeroName = {
 
 export type PersonName = {
   display: string;
-  short: string;
   given: string;
   additional: string;
   family: string;

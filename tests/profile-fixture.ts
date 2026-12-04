@@ -5,7 +5,6 @@ const image = { src: "/portrait.webp", width: 400, height: 600 };
 export const profileFixture: Profile = {
   name: {
     display: "Jane Q. Doe",
-    short: "J. Q. Doe",
     given: "Jane",
     additional: "Quinn",
     family: "Doe",

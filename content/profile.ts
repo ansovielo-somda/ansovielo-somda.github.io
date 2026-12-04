@@ -41,7 +41,6 @@ const IAE_SAVOIE_MONT_BLANC: Organisation = {
 export const profile: Profile = {
   name: {
     display: "Ansovielo Christopher SOMDA",
-    short: "A. C. SOMDA",
     given: "Ansovielo",
     additional: "Christopher",
     family: "Somda",

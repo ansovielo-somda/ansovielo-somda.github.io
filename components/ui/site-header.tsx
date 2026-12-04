@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { Download, Menu, X } from "lucide-react";
+import { splitFamilyName } from "@/lib/person-name";
 import { SECTIONS, type SectionId } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 import { useActiveSection } from "./use-active-section";
@@ -50,6 +51,17 @@ function useDismiss({ isOpen, container, onEscape, onOutsidePress }: DismissOpti
   }, [isOpen, container, onEscape, onOutsidePress]);
 }
 
+/** The full name: given names above the family name on phones, one line from small tablets up. */
+function BrandName({ name, homeLabel }: { name: string; homeLabel: string }) {
+  const { givenNames, familyName } = splitFamilyName(name);
+  return (
+    <a href="#top" aria-label={homeLabel} className="min-w-0 font-serif font-semibold leading-tight">
+      <span className="block text-sm sm:inline sm:text-xl">{givenNames}</span>{" "}
+      <span className="block text-base sm:inline sm:text-xl">{familyName}</span>
+    </a>
+  );
+}
+
 const LINK_CLASS = "transition-colors duration-200 hover:text-accent-soft aria-[current=true]:text-accent-soft";
 // The current section is marked by a bar as well as a colour, so it never relies on colour alone.
 const DESKTOP_LINK_CLASS = cn(
@@ -75,10 +87,8 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
   return (
     <>
       <header ref={headerRef} className="surface-ink sticky top-0 z-50 border-b border-on-ink/10">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-          <a href="#top" aria-label={homeLabel} className="font-serif text-xl font-semibold">
-            {brand}
-          </a>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
+          <BrandName name={brand} homeLabel={homeLabel} />
 
           <nav aria-label="Main" className="hidden lg:block">
             <SectionLinks activeId={activeId} className="flex gap-7 font-sans text-[0.95rem] font-medium" linkClassName={DESKTOP_LINK_CLASS} />
@@ -99,7 +109,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex min-h-11 items-center gap-2 px-3 font-sans text-sm font-semibold lg:hidden"
+              className="inline-flex min-h-11 items-center gap-2 px-2 font-sans text-sm font-semibold sm:px-3 lg:hidden"
             >
               {isMenuOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
               Menu

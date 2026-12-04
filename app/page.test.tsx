@@ -11,6 +11,10 @@ describe("Home page", () => {
     expect(headings[0]).toHaveAccessibleName("Ansovielo Christopher SOMDA");
   });
 
+  it("names the person in full in the header", () => {
+    expect(screen.getByRole("link", { name: /back to top/ })).toHaveTextContent("Ansovielo Christopher SOMDA");
+  });
+
   it("has a section for every navigation link", () => {
     for (const { id } of SECTIONS) {
       expect(document.getElementById(id)).not.toBeNull();
