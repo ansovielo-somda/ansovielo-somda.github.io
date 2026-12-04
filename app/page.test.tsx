@@ -8,7 +8,7 @@ describe("Home page", () => {
   it("has exactly one level-one heading, the person's name", () => {
     const headings = screen.getAllByRole("heading", { level: 1 });
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveAccessibleName("Christopher A. Somda");
+    expect(headings[0]).toHaveAccessibleName("Ansovielo Christopher SOMDA");
   });
 
   it("has a section for every navigation link", () => {

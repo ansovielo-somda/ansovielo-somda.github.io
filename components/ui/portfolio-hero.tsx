@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import type { Portrait, Profile } from "@/lib/types";
@@ -27,10 +28,20 @@ function PortraitLetter({ letter, portrait, sequenceIndex }: PortraitLetterProps
   );
 }
 
+function NameLine({ children }: { children: ReactNode }) {
+  return (
+    <span aria-hidden="true" className="block whitespace-nowrap">
+      {children}
+    </span>
+  );
+}
+
 export function PortfolioHero({ profile }: { profile: Profile }) {
-  const { before, portraitLetter, after } = profile.name.hero.firstLine;
-  const secondLineStart = before.length + portraitLetter.length + after.length;
-  const introDelay = staggerDelay(secondLineStart + profile.name.hero.secondLine.length);
+  const { lineAbove, portraitLine, lineBelow } = profile.name.hero;
+  const portraitIndex = lineAbove.length + portraitLine.before.length;
+  const afterPortraitIndex = portraitIndex + portraitLine.portraitLetter.length;
+  const lineBelowStart = afterPortraitIndex + portraitLine.after.length;
+  const introDelay = staggerDelay(lineBelowStart + lineBelow.length);
 
   return (
     <section
@@ -41,16 +52,19 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
       <h1
         id="hero-title"
         aria-label={profile.name.display}
-        className="text-center font-display text-[clamp(3.6rem,17.5vw,13.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-accent [font-stretch:62%]"
+        className="text-center font-display text-[length:clamp(3.6rem,min(17.5vw,22svh),13.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-accent [font-stretch:62%]"
       >
-        <span aria-hidden="true" className="block whitespace-nowrap">
-          <BlurLetters text={before} />
-          <PortraitLetter letter={portraitLetter} portrait={profile.portrait} sequenceIndex={before.length} />
-          <BlurLetters text={after} startIndex={before.length + portraitLetter.length} />
-        </span>{" "}
-        <span aria-hidden="true" className="block whitespace-nowrap">
-          <BlurLetters text={profile.name.hero.secondLine} startIndex={secondLineStart} />
-        </span>
+        <NameLine>
+          <BlurLetters text={lineAbove} />
+        </NameLine>{" "}
+        <NameLine>
+          <BlurLetters text={portraitLine.before} startIndex={lineAbove.length} />
+          <PortraitLetter letter={portraitLine.portraitLetter} portrait={profile.portrait} sequenceIndex={portraitIndex} />
+          <BlurLetters text={portraitLine.after} startIndex={afterPortraitIndex} />
+        </NameLine>{" "}
+        <NameLine>
+          <BlurLetters text={lineBelow} startIndex={lineBelowStart} />
+        </NameLine>
       </h1>
 
       <p

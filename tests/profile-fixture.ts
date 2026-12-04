@@ -10,7 +10,7 @@ export const profileFixture: Profile = {
     additional: "Quinn",
     family: "Doe",
     alternates: ["Jane Quinn Doe", "J. Q. Doe"],
-    hero: { firstLine: { before: "Ja", portraitLetter: "n", after: "e" }, secondLine: "Q. Doe" },
+    hero: { lineAbove: "Jane", portraitLine: { before: "", portraitLetter: "Q", after: "." }, lineBelow: "Doe" },
   },
   seo: { title: "Jane Q. Doe — Energy Economist", description: "Jane Q. Doe, PhD candidate in energy economics." },
   headline: "PhD candidate in energy economics",

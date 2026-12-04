@@ -13,10 +13,11 @@ export type Timeframe =
 
 export type Portrait = { image: StaticImageData; alt: string; caption?: string };
 
-/** The hero splits the first name around the letter the oval portrait replaces. */
+/** The hero sets the name on three lines; the oval portrait replaces one letter of the middle line. */
 export type HeroName = {
-  firstLine: { before: string; portraitLetter: string; after: string };
-  secondLine: string;
+  lineAbove: string;
+  portraitLine: { before: string; portraitLetter: string; after: string };
+  lineBelow: string;
 };
 
 export type PersonName = {

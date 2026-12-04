@@ -40,21 +40,22 @@ const IAE_SAVOIE_MONT_BLANC: Organisation = {
 
 export const profile: Profile = {
   name: {
-    display: "Christopher A. Somda",
-    short: "C. A. Somda",
+    display: "Ansovielo Christopher SOMDA",
+    short: "A. C. Somda",
     given: "Ansovielo",
     additional: "Christopher",
     family: "Somda",
-    alternates: ["Ansovielo Christopher Somda", "A. Christopher Somda", "Christopher Somda", "Ansovielo Somda"],
+    alternates: ["Christopher A. Somda", "A. Christopher Somda", "Christopher Somda", "Ansovielo Somda"],
     hero: {
-      firstLine: { before: "Christ", portraitLetter: "o", after: "pher" },
-      secondLine: "A. Somda",
+      lineAbove: "Ansovielo",
+      portraitLine: { before: "Christ", portraitLetter: "o", after: "pher" },
+      lineBelow: "SOMDA",
     },
   },
   seo: {
-    title: "Christopher A. Somda — PhD Candidate in Energy Economics",
+    title: "Ansovielo Christopher SOMDA — PhD Candidate, Energy Economics",
     description:
-      "Christopher A. Somda, PhD candidate in energy economics at the University of Savoie Mont Blanc: household energy flexibility, decarbonisation, climate policy.",
+      "Ansovielo Christopher SOMDA, PhD candidate in energy economics (University of Savoie Mont Blanc): household energy flexibility, decarbonisation, climate policy.",
   },
   headline: "PhD Candidate in Energy Economics",
   tagline:
@@ -66,11 +67,11 @@ export const profile: Profile = {
   ],
   portrait: {
     image: portraitImage,
-    alt: "Portrait of Christopher A. Somda wearing the CERDI graduation stole",
+    alt: "Portrait of Ansovielo Christopher SOMDA wearing the CERDI graduation stole",
   },
   graduationPhoto: {
     image: graduationImage,
-    alt: "Christopher A. Somda holding his Master’s diploma in Development Economics from CERDI, University of Clermont Auvergne",
+    alt: "Ansovielo Christopher SOMDA holding his Master’s diploma in Development Economics from CERDI, University of Clermont Auvergne",
     caption: "Master’s graduation, CERDI – University of Clermont Auvergne.",
   },
   affiliation: USMB,

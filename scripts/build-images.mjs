@@ -33,10 +33,11 @@ function ogText() {
       .role { font: 700 34px Arial, sans-serif; fill: ${ACCENT_SOFT}; }
       .place { font: 400 26px Arial, sans-serif; fill: ${ON_INK}; }
     </style>
-    <text x="72" y="250" class="name">Christopher A. Somda</text>
-    <text x="72" y="320" class="role">PhD candidate in energy economics</text>
-    <text x="72" y="372" class="place">University of Savoie Mont Blanc · IREGE</text>
-    <rect x="72" y="420" width="96" height="6" fill="${ACCENT}" />
+    <text x="72" y="214" class="name">Ansovielo Christopher</text>
+    <text x="72" y="286" class="name">SOMDA</text>
+    <text x="72" y="356" class="role">PhD candidate in energy economics</text>
+    <text x="72" y="408" class="place">University of Savoie Mont Blanc · IREGE</text>
+    <rect x="72" y="456" width="96" height="6" fill="${ACCENT}" />
   </svg>`;
 }
 
