@@ -2,6 +2,7 @@ import { profile } from "@/content/profile";
 import { SITE_URL, withBasePath } from "@/lib/site-config";
 import { buildProfilePageJsonLd } from "@/lib/structured-data";
 import { StructuredData } from "@/components/ui/structured-data";
+import { CursorTrail } from "@/components/ui/cursor-trail";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { PortfolioHero } from "@/components/ui/portfolio-hero";
@@ -35,6 +36,7 @@ export default function Home() {
         <ContactSection contact={profile.contact} cvHref={cvHref} />
       </main>
       <SiteFooter name={profile.name.display} />
+      <CursorTrail />
     </>
   );
 }
