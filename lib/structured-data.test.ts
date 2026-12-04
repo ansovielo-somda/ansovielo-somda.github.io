@@ -28,14 +28,19 @@ describe("buildProfilePageJsonLd", () => {
   });
 
   it("states the current affiliation, employer and schools attended", () => {
-    expect(person.affiliation).toEqual({ "@type": "CollegeOrUniversity", name: "University of Testing", department: { "@type": "Organization", name: "Lab of Examples" } });
+    expect(person.affiliation).toEqual({
+      "@type": "CollegeOrUniversity",
+      name: "University of Testing",
+      url: "https://testing.example.edu/",
+      department: { "@type": "Organization", name: "Lab of Examples", url: "https://lab.example.edu/" },
+    });
     expect(person.worksFor).toEqual({ "@type": "Organization", name: "Testing School of Management" });
     expect(person.alumniOf).toEqual([{ "@type": "CollegeOrUniversity", name: "University of Elsewhere" }]);
   });
 
   it("lists research topics, awards and languages", () => {
     expect(person.knowsAbout).toEqual(["Energy economics", "Microeconometrics"]);
-    expect(person.award).toEqual(["Best Thesis Award – Society of Examples (Dec. 2025)"]);
+    expect(person.award).toEqual(["Best Thesis Award – Society of Examples & Example Fund (Dec. 2025)"]);
     expect(person.knowsLanguage).toEqual(["English", "French"]);
   });
 

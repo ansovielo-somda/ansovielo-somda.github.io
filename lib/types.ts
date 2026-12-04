@@ -11,7 +11,7 @@ export type Timeframe =
   | { from: YearMonth; to: "present" }
   | { from: YearMonth; expectedEnd: YearMonth };
 
-export type Portrait = { image: StaticImageData; alt: string };
+export type Portrait = { image: StaticImageData; alt: string; caption?: string };
 
 /** The hero splits the first name around the letter the oval portrait replaces. */
 export type HeroName = {
@@ -21,6 +21,7 @@ export type HeroName = {
 
 export type PersonName = {
   display: string;
+  short: string;
   given: string;
   additional: string;
   family: string;
@@ -28,23 +29,31 @@ export type PersonName = {
   hero: HeroName;
 };
 
-export type Organisation = { name: string; unit?: string; city: string };
+/** A name, with the page that presents it when there is one. */
+export type LinkedName = { name: string; url?: string };
+
+export type Organisation = LinkedName & { unit?: LinkedName; city: string };
 
 export type ResearchWork = {
   title: string;
   venue: string;
   timeframe: Timeframe;
-  note?: string;
-  award?: string;
+  status?: string;
+  coauthors?: LinkedName[];
+  supervisors?: string[];
+  abstract?: string;
+  award?: LinkedName;
 };
 
 export type ResearchGroup = { label: string; works: ResearchWork[] };
 
 export type Award = {
   title: string;
-  issuer: string;
+  issuers: LinkedName[];
   timeframe: Timeframe;
   amount?: string;
+  /** Public page announcing the award, as evidence. */
+  announcement?: string;
 };
 
 export type Talk = { role: string; event: string; organiser: string; timeframe: Timeframe };
@@ -53,15 +62,23 @@ export type Position = {
   role: string;
   organisation: Organisation;
   timeframe: Timeframe;
-  project?: string;
+  project?: LinkedName;
 };
+
+export type ClassRank = { position: number; cohort: number };
+
+/** Grade point average on the French scale, e.g. 16.02 out of 20. */
+export type GradeAverage = { score: number; scale: number };
 
 export type Degree = {
   degree: string;
   field: string;
   organisation: Organisation;
   timeframe: Timeframe;
-  distinctions: string[];
+  honours?: string;
+  rank?: ClassRank;
+  gpa?: GradeAverage;
+  funding?: string;
 };
 
 export type Language = { name: string; level: string };
@@ -73,8 +90,11 @@ export type Contact = {
   cvPath: string;
 };
 
+export type Seo = { title: string; description: string };
+
 export type Profile = {
   name: PersonName;
+  seo: Seo;
   headline: string;
   tagline: string;
   highlight: string;

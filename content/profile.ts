@@ -3,18 +3,30 @@ import portraitImage from "@/assets/portrait-oval.webp";
 import graduationImage from "@/assets/graduation.webp";
 
 // Single source of truth for the portfolio text, taken from the CV (last updated July 2026).
+// Working papers, the dissertation abstract, supervisors and links come from his Google Site (December 2026).
+// Short acronyms use a non-breaking hyphen (U+2011) so they never split across two lines.
 
 const USMB: Organisation = {
   name: "University of Savoie Mont Blanc",
-  unit: "IREGE – Institute for Research in Management and Economics",
+  url: "https://www.univ-smb.fr/en/",
+  unit: {
+    name: "IREGE – Institute for Research in Management and Economics",
+    url: "https://www.irege.univ-smb.fr/en/management-economic-research-institute/",
+  },
   city: "Annecy",
 };
 
 const CLERMONT_AUVERGNE: Organisation = {
   name: "University of Clermont Auvergne",
-  unit: "CERDI – Centre d’Études et de Recherches sur le Développement International",
+  url: "https://economie.uca.fr/",
+  unit: {
+    name: "CERDI – Centre d’Études et de Recherches sur le Développement International",
+    url: "https://cerdi.uca.fr/english-version",
+  },
   city: "Clermont-Ferrand",
 };
+
+const F_AEE = { name: "French Association of Energy Economists (F‑AEE)", url: "https://www.faee.fr/en/" };
 
 const IAE_SAVOIE_MONT_BLANC: Organisation = {
   name: "IAE Savoie Mont Blanc – Graduate School of Management",
@@ -24,6 +36,7 @@ const IAE_SAVOIE_MONT_BLANC: Organisation = {
 export const profile: Profile = {
   name: {
     display: "Christopher A. Somda",
+    short: "C. A. Somda",
     given: "Ansovielo",
     additional: "Christopher",
     family: "Somda",
@@ -32,6 +45,11 @@ export const profile: Profile = {
       firstLine: { before: "Christ", portraitLetter: "o", after: "pher" },
       secondLine: "A. Somda",
     },
+  },
+  seo: {
+    title: "Christopher A. Somda — PhD Candidate in Energy Economics",
+    description:
+      "Christopher A. Somda, PhD candidate in energy economics at the University of Savoie Mont Blanc: household energy flexibility, decarbonisation, climate policy.",
   },
   headline: "PhD Candidate in Energy Economics",
   tagline:
@@ -49,6 +67,7 @@ export const profile: Profile = {
   graduationPhoto: {
     image: graduationImage,
     alt: "Christopher A. Somda holding his Master’s diploma in Development Economics from CERDI, University of Clermont Auvergne",
+    caption: "Master’s graduation, CERDI – University of Clermont Auvergne.",
   },
   affiliation: USMB,
   employer: IAE_SAVOIE_MONT_BLANC,
@@ -86,7 +105,27 @@ export const profile: Profile = {
           title: "Household Energy Flexibility: Analysis of Behavioral and Economic Incentives",
           venue: "University of Savoie Mont Blanc, IREGE",
           timeframe: { from: { year: 2025 }, expectedEnd: { year: 2028 } },
-          note: "In progress",
+          status: "In progress",
+          supervisors: ["Dorothée Charlier", "Anna Risch"],
+          abstract:
+            "This project investigates energy sufficiency in the private residential sector, exploring how “bien vivre” (well-being) can coexist with reduced energy consumption. Using empirical and experimental approaches, I analyse the impact of behavioural nudges (consumption visualisation, social comparisons) and socio-economic structures (pricing and tax policies) on household decisions. The ultimate goal is to design public policy recommendations that harmonise long-term energy-efficient investments with the economic and social realities of households.",
+        },
+      ],
+    },
+    {
+      label: "Working papers",
+      works: [
+        {
+          title: "Saving and Shifting: Do Households Treat Energy Sufficiency and Flexibility as Complements?",
+          venue: "IREGE, University of Savoie Mont Blanc",
+          timeframe: { at: { year: 2026 } },
+          status: "Working paper",
+        },
+        {
+          title: "Motivational Bundles and Household Energy Investments: Evidence from France",
+          venue: "IREGE, University of Savoie Mont Blanc",
+          timeframe: { at: { year: 2026 } },
+          status: "Working paper",
         },
       ],
     },
@@ -97,7 +136,7 @@ export const profile: Profile = {
           title: "Households’ Investment in Renewable Energy: Evidence from France",
           venue: "University of Clermont Auvergne, CERDI",
           timeframe: { at: { year: 2025 } },
-          award: "F-AEE Best Master’s Thesis Award",
+          award: { name: "F‑AEE Best Master’s Thesis Award", url: "https://www.faee.fr/fr/2/id/108" },
         },
       ],
     },
@@ -107,7 +146,7 @@ export const profile: Profile = {
         {
           title:
             "Strengthening Biodiversity through the Global Biodiversity Framework Fund (GBFF): UNIDO’s Position for Sustainable Ecosystems Management",
-          venue: "UNIDO, Vienna",
+          venue: "UNIDO policy paper, Vienna",
           timeframe: { at: { year: 2024 } },
         },
       ],
@@ -124,7 +163,7 @@ export const profile: Profile = {
           title: "Did Covid-19 Boost Online Shopping Among Women? Evidence from 2021 Federal Reserve Bank of Atlanta Data",
           venue: "Applied econometrics project",
           timeframe: { at: { year: 2025 } },
-          note: "Co-authored",
+          coauthors: [{ name: "Daravuth Den", url: "https://www.linkedin.com/in/daravuth-den-576336223" }],
         },
       ],
     },
@@ -132,24 +171,28 @@ export const profile: Profile = {
   awards: [
     {
       title: "African Student Excellence Award, Gold Prize",
-      issuer: "Prix d’Excellence de l’Étudiant Africain (PEEA)",
+      issuers: [{ name: "Prix d’Excellence de l’Étudiant Africain (PEEA)", url: "https://africaexcellenceawards.org/" }],
       timeframe: { at: { year: 2026, month: 6 } },
       amount: "€350",
     },
     {
       title: "Best Master’s Thesis Award (Research)",
-      issuer: "French Association of Energy Economists (F-AEE)",
+      issuers: [F_AEE],
       timeframe: { at: { year: 2025, month: 12 } },
       amount: "€500",
+      announcement: "https://www.faee.fr/fr/2/id/108",
     },
     {
       title: "Doctoral Scholarship",
-      issuer: "ADEME (French Agency for Ecological Transition) & Solar Academy",
+      issuers: [
+        { name: "ADEME (French Agency for Ecological Transition)", url: "https://www.ademe.fr/en/frontpage/" },
+        { name: "Solar Academy", url: "https://www.univ-smb.fr/solaracademy/solar-academy-curriculum/" },
+      ],
       timeframe: { from: { year: 2025 }, to: { year: 2028 } },
     },
     {
-      title: "IDGT–SFRI Excellence Scholarship (CAP 20-25)",
-      issuer: "University of Clermont Auvergne",
+      title: "IDGT–SFRI Excellence Scholarship (CAP 20‑25)",
+      issuers: [{ name: "University of Clermont Auvergne", url: "https://economie.uca.fr/" }],
       timeframe: { at: { year: 2024, month: 3 } },
       amount: "€6,000",
     },
@@ -176,7 +219,7 @@ export const profile: Profile = {
     {
       role: "Participant",
       event: "Annual Conference",
-      organiser: "French Association of Energy Economists (F-AEE)",
+      organiser: "French Association of Energy Economists (F‑AEE)",
       timeframe: { at: { year: 2025, month: 12 } },
     },
   ],
@@ -190,16 +233,21 @@ export const profile: Profile = {
       role: "Research Assistant, Energy Flexibility",
       organisation: { name: "IREGE & Grenoble Applied Economics Lab (GAEL)", city: "Annecy & Grenoble" },
       timeframe: { from: { year: 2025, month: 2 }, to: { year: 2025, month: 7 } },
-      project: "FlexTASE project",
+      project: { name: "FlexTASE project", url: "https://www.pepr-tase.fr/en/projet/flextase_en/" },
     },
     {
       role: "Environment Policy Analyst Intern",
-      organisation: { name: "United Nations Industrial Development Organization (UNIDO)", unit: "GEF Division", city: "Vienna" },
+      organisation: {
+        name: "United Nations Industrial Development Organization (UNIDO)",
+        url: "https://www.unido.org/",
+        unit: { name: "GEF Division" },
+        city: "Vienna",
+      },
       timeframe: { from: { year: 2024, month: 6 }, to: { year: 2024, month: 9 } },
     },
     {
       role: "Tutor in Microeconomics & Quantitative Methods",
-      organisation: { name: "University of Clermont Auvergne", city: "Clermont-Ferrand" },
+      organisation: { name: "University of Clermont Auvergne", url: "https://economie.uca.fr/", city: "Clermont-Ferrand" },
       timeframe: { from: { year: 2022, month: 9 }, to: { year: 2024, month: 12 } },
     },
     {
@@ -214,21 +262,25 @@ export const profile: Profile = {
       field: "Energy Economics",
       organisation: USMB,
       timeframe: { from: { year: 2025 }, expectedEnd: { year: 2028 } },
-      distinctions: ["Doctoral scholarship from ADEME & Solar Academy"],
+      funding: "Doctoral scholarship from ADEME & Solar Academy",
     },
     {
       degree: "M.Sc.",
       field: "Development Economics (English track)",
       organisation: CLERMONT_AUVERGNE,
       timeframe: { from: { year: 2023 }, to: { year: 2025 } },
-      distinctions: ["High Honours – Mention Très Bien", "Ranked 2nd of 13", "GPA 16.02/20"],
+      honours: "High Honours – Mention Très Bien (Distinction)",
+      rank: { position: 2, cohort: 13 },
+      gpa: { score: 16.02, scale: 20 },
     },
     {
       degree: "B.Sc.",
       field: "Economic Policy Analysis",
       organisation: CLERMONT_AUVERGNE,
       timeframe: { from: { year: 2020 }, to: { year: 2023 } },
-      distinctions: ["Honours – Mention Bien", "Ranked 4th of 66", "GPA 15.23/20"],
+      honours: "Honours – Mention Bien (Merit)",
+      rank: { position: 4, cohort: 66 },
+      gpa: { score: 15.23, scale: 20 },
     },
   ],
 };

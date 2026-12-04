@@ -2,13 +2,14 @@
 import sharp from "sharp";
 
 const SOURCE = "assets/source/graduation-photo.jpg";
-const INK = "#1b3644";
-const SOLAR = "#ff8c00";
-const ON_INK = "#e9eff2";
+const INK = "#0d2b52";
+const ACCENT = "#4f8fe6";
+const ACCENT_SOFT = "#8db8f2";
+const ON_INK = "#eaf1fa";
 
 // Head and shoulders with the top of the CERDI stole, sized for the oval "o" of the hero name.
-const PORTRAIT_CROP = { left: 192, top: 28, width: 330, height: 532 };
-const PORTRAIT_SIZE = { width: 320, height: 516 };
+const PORTRAIT_CROP = { left: 212, top: 30, width: 286, height: 440 };
+const PORTRAIT_SIZE = { width: 320, height: 492 };
 
 const OG_SIZE = { width: 1200, height: 630 };
 const OG_PORTRAIT_CROP = { left: 120, top: 20, width: 480, height: 630 };
@@ -29,13 +30,13 @@ function ogText() {
   return `<svg width="${OG_SIZE.width}" height="${OG_SIZE.height}" xmlns="http://www.w3.org/2000/svg">
     <style>
       .name { font: 800 64px 'Arial Narrow', Arial, sans-serif; fill: ${ON_INK}; }
-      .role { font: 700 34px Arial, sans-serif; fill: ${SOLAR}; }
+      .role { font: 700 34px Arial, sans-serif; fill: ${ACCENT_SOFT}; }
       .place { font: 400 26px Arial, sans-serif; fill: ${ON_INK}; }
     </style>
     <text x="72" y="250" class="name">Christopher A. Somda</text>
     <text x="72" y="320" class="role">PhD candidate in energy economics</text>
     <text x="72" y="372" class="place">University of Savoie Mont Blanc · IREGE</text>
-    <rect x="72" y="420" width="96" height="6" fill="${SOLAR}" />
+    <rect x="72" y="420" width="96" height="6" fill="${ACCENT}" />
   </svg>`;
 }
 

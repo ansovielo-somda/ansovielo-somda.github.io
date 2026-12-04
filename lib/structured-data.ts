@@ -2,13 +2,19 @@ import { absoluteUrl, OG_IMAGE_PATH } from "./site-config";
 import { formatTimeframe } from "./timeframe";
 import type { Award, Organisation, Profile } from "./types";
 
-function toUniversity({ name, unit }: Organisation) {
-  const university = { "@type": "CollegeOrUniversity", name };
-  return unit ? { ...university, department: { "@type": "Organization", name: unit } } : university;
+function withUrl<T extends object>(entity: T, url?: string) {
+  return url ? { ...entity, url } : entity;
 }
 
-function describeAward({ title, issuer, timeframe }: Award): string {
-  return `${title} – ${issuer} (${formatTimeframe(timeframe)})`;
+function toUniversity({ name, url, unit }: Organisation) {
+  const university = withUrl({ "@type": "CollegeOrUniversity", name }, url);
+  if (!unit) return university;
+  return { ...university, department: withUrl({ "@type": "Organization", name: unit.name }, unit.url) };
+}
+
+function describeAward({ title, issuers, timeframe }: Award): string {
+  const issuerNames = issuers.map((issuer) => issuer.name).join(" & ");
+  return `${title} – ${issuerNames} (${formatTimeframe(timeframe)})`;
 }
 
 /** Schools already completed: the current affiliation is excluded, each school appears once. */
@@ -41,7 +47,7 @@ export function buildProfilePageJsonLd(profile: Profile, siteUrl: string) {
       email: `mailto:${profile.contact.email}`,
       sameAs: [profile.contact.linkedin, profile.contact.website],
       affiliation: toUniversity(profile.affiliation),
-      worksFor: { "@type": "Organization", name: profile.employer.name },
+      worksFor: withUrl({ "@type": "Organization", name: profile.employer.name }, profile.employer.url),
       alumniOf: schoolsAttended(profile),
       knowsAbout: profile.researchInterests,
       award: profile.awards.map(describeAward),

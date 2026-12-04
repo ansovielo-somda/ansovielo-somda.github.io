@@ -1,0 +1,24 @@
+import { render, screen } from "@testing-library/react";
+import Home from "./page";
+import { SECTIONS } from "@/lib/sections";
+
+describe("Home page", () => {
+  beforeEach(() => render(<Home />));
+
+  it("has exactly one level-one heading, the person's name", () => {
+    const headings = screen.getAllByRole("heading", { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveAccessibleName("Christopher A. Somda");
+  });
+
+  it("has a section for every navigation link", () => {
+    for (const { id } of SECTIONS) {
+      expect(document.getElementById(id)).not.toBeNull();
+    }
+  });
+
+  it("publishes the ProfilePage structured data", () => {
+    const script = document.querySelector('script[type="application/ld+json"]');
+    expect(JSON.parse(script!.textContent!)["@type"]).toBe("ProfilePage");
+  });
+});
