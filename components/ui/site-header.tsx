@@ -88,7 +88,7 @@ export function SiteHeader({ brand, homeLabel, cvHref }: SiteHeaderProps) {
             <a
               href={cvHref}
               download
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent px-4 font-display text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent px-4 font-display text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent-soft hover:text-ink"
             >
               <Download aria-hidden="true" className="size-4" />
               CV

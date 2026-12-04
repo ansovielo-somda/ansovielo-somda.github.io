@@ -18,7 +18,7 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600
 
 export const metadata: Metadata = buildMetadata(profile, SITE_URL, process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION);
 
-export const viewport: Viewport = { themeColor: "#0d2b52" };
+export const viewport: Viewport = { themeColor: "#0a1f40" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

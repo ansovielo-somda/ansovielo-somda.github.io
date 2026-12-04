@@ -2,10 +2,10 @@
 import sharp from "sharp";
 
 const SOURCE = "assets/source/graduation-photo.jpg";
-const INK = "#0d2b52";
-const ACCENT = "#4f8fe6";
-const ACCENT_SOFT = "#8db8f2";
-const ON_INK = "#eaf1fa";
+const INK = "#0a1f40";
+const ACCENT = "#0d75ff";
+const ACCENT_SOFT = "#abf5ed";
+const ON_INK = "#eef6ff";
 
 // Head and shoulders with the top of the CERDI stole, sized for the oval "o" of the hero name.
 const PORTRAIT_CROP = { left: 212, top: 30, width: 286, height: 440 };

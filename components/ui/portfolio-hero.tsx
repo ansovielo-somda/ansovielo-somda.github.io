@@ -52,7 +52,7 @@ export function PortfolioHero({ profile }: { profile: Profile }) {
       <h1
         id="hero-title"
         aria-label={profile.name.display}
-        className="text-center font-display text-[length:clamp(3.6rem,min(17.5vw,22svh),13.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-accent [font-stretch:62%]"
+        className="text-center font-display text-[length:clamp(3.6rem,min(17.5vw,22svh),13.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-accent-soft [font-stretch:62%]"
       >
         <NameLine>
           <BlurLetters text={lineAbove} />
