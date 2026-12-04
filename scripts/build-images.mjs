@@ -3,17 +3,18 @@ import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const SOURCE = "assets/source/graduation-photo.jpg";
-const INK = "#0a1f40";
-const ACCENT = "#0d75ff";
-const ACCENT_SOFT = "#abf5ed";
-const ON_INK = "#eef6ff";
+// The site palette (app/globals.css): navy for what matters, Salvia Blue for the surface.
+const INK = "#000831";
+const INK_SOFT = "#26365e";
+const BLUE = "#96bfe6";
 
 // Head and shoulders with the top of the CERDI stole, sized for the oval "o" of the hero name.
 const PORTRAIT_CROP = { left: 212, top: 30, width: 286, height: 440 };
 const PORTRAIT_SIZE = { width: 320, height: 492 };
 
-// "AS" in Source Serif 4 Bold, Pale King's Blue on navy, 256px and full bleed, drawn from the site's own font.
-const MONOGRAM = "assets/source/monogram.png";
+// "AS" in Source Serif 4 Bold, drawn from the site's own font at 256 px: white letters on black,
+// a mask that buildIcons paints in the palette, so a palette change never means redrawing it.
+const MONOGRAM_MASK = "assets/source/monogram-mask.png";
 const ICON_CORNER_RATIO = 0.18;
 // Tabs use 16 and 32 px; Google asks for a multiple of 48 px.
 const FAVICON_SIZES = [16, 32, 48];
@@ -38,21 +39,21 @@ async function buildGraduationPhoto() {
 function ogText() {
   return `<svg width="${OG_SIZE.width}" height="${OG_SIZE.height}" xmlns="http://www.w3.org/2000/svg">
     <style>
-      .name { font: 800 64px 'Arial Narrow', Arial, sans-serif; fill: ${ON_INK}; }
-      .role { font: 700 34px Arial, sans-serif; fill: ${ACCENT_SOFT}; }
-      .place { font: 400 26px Arial, sans-serif; fill: ${ON_INK}; }
+      .name { font: 800 64px 'Arial Narrow', Arial, sans-serif; fill: ${INK}; }
+      .role { font: 700 34px Arial, sans-serif; fill: ${INK}; }
+      .place { font: 400 26px Arial, sans-serif; fill: ${INK_SOFT}; }
     </style>
     <text x="72" y="214" class="name">Ansovielo Christopher</text>
     <text x="72" y="286" class="name">SOMDA</text>
     <text x="72" y="356" class="role">PhD candidate in energy economics</text>
     <text x="72" y="408" class="place">University of Savoie Mont Blanc · IREGE</text>
-    <rect x="72" y="456" width="96" height="6" fill="${ACCENT}" />
+    <rect x="72" y="456" width="96" height="6" fill="${INK}" />
   </svg>`;
 }
 
 async function buildSocialPreview() {
   const portrait = await sharp(SOURCE).extract(OG_PORTRAIT_CROP).resize({ height: OG_SIZE.height }).toBuffer();
-  await sharp({ create: { ...OG_SIZE, channels: 3, background: INK } })
+  await sharp({ create: { ...OG_SIZE, channels: 3, background: BLUE } })
     .composite([
       { input: portrait, left: OG_SIZE.width - OG_PORTRAIT_CROP.width, top: 0 },
       { input: Buffer.from(ogText()), left: 0, top: 0 },
@@ -66,8 +67,22 @@ function roundedCorners(size) {
   return Buffer.from(`<svg width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><rect width="${size}" height="${size}" rx="${radius}" fill="#fff"/></svg>`);
 }
 
-async function roundedIcon(size) {
-  return sharp(MONOGRAM)
+/** Navy letters on Salvia Blue, like the name on the hero. */
+async function paintMonogram() {
+  const { width, height } = await sharp(MONOGRAM_MASK).metadata();
+  const letters = await sharp({ create: { width, height, channels: 3, background: INK } })
+    .joinChannel(MONOGRAM_MASK)
+    .png()
+    .toBuffer();
+  return sharp({ create: { width, height, channels: 3, background: BLUE } })
+    .composite([{ input: letters }])
+    .removeAlpha()
+    .png()
+    .toBuffer();
+}
+
+async function roundedIcon(monogram, size) {
+  return sharp(monogram)
     .resize(size, size)
     .composite([{ input: roundedCorners(size), blend: "dest-in" }])
     .png()
@@ -95,11 +110,12 @@ function packIco(images) {
 }
 
 async function buildIcons() {
-  const favicons = await Promise.all(FAVICON_SIZES.map(async (size) => ({ size, png: await roundedIcon(size) })));
+  const monogram = await paintMonogram();
+  const favicons = await Promise.all(FAVICON_SIZES.map(async (size) => ({ size, png: await roundedIcon(monogram, size) })));
   await writeFile("public/favicon.ico", packIco(favicons));
-  await writeFile("public/icon.png", await roundedIcon(PNG_ICON_SIZE));
+  await writeFile("public/icon.png", await roundedIcon(monogram, PNG_ICON_SIZE));
   // iOS rounds the corners itself and fills transparent ones with black, so its icon stays square.
-  await sharp(MONOGRAM).resize(APPLE_ICON_SIZE, APPLE_ICON_SIZE).png().toFile("public/apple-icon.png");
+  await sharp(monogram).resize(APPLE_ICON_SIZE, APPLE_ICON_SIZE).png().toFile("public/apple-icon.png");
 }
 
 await Promise.all([buildPortrait(), buildGraduationPhoto(), buildSocialPreview(), buildIcons()]);
