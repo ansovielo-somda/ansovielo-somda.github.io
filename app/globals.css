@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Palette: Olympic Blue #4f8fe6 and navy #0d2b52, plus shades derived from them for contrast.
+   Tokens are named by role so a palette change only touches this block. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #0d2b52;            /* text on white, dark bands (14.1:1 on white) */
+  --color-ink-soft: #4a5a70;       /* secondary text on white (7.0:1) */
+  --color-rule: #d5dfeb;           /* hairlines on white */
+  --color-on-ink: #eaf1fa;         /* text on navy (12.4:1) */
+  --color-on-ink-soft: #a7b9d1;    /* secondary text on navy (7.1:1) */
+  --color-accent: #4f8fe6;         /* Olympic Blue: large display text and marks on navy (4.3:1) */
+  --color-accent-soft: #8db8f2;    /* small accent text on navy (6.9:1) */
+  --color-accent-strong: #2c6bc4;  /* accent text, links and focus on white (5.2:1) */
+
+  --animate-blur-in: blur-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes blur-in {
+    from {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(-0.12em);
+    }
+  }
+}
+
+/* Type roles: display (Archivo) for names, titles and labels; serif for reading; mono only for figures. */
+@theme inline {
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Small capitalised label in Archivo's widest cut, the counterpoint to the condensed titles. */
+@utility label-wide {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-stretch: 125%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Figures: dates, ranks, grades and amounts line up like a data table. */
+@utility figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Dark band: light text, and a focus ring that stays visible on the dark background. */
+@utility surface-ink {
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+  --focus-ring: var(--color-accent);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring, var(--color-accent-strong));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+}
