@@ -106,10 +106,10 @@ describe("SiteHeader current section", () => {
 
     tops = { about: -2000, research: -1000, awards: 100 };
     fireEvent.scroll(window);
-    await waitFor(() => expect(linkIn("Main", "Awards & impact")).toHaveAttribute("aria-current", "true"));
+    await waitFor(() => expect(linkIn("Main", "Awards & Impact")).toHaveAttribute("aria-current", "true"));
     expect(linkIn("Main", "Research")).not.toHaveAttribute("aria-current");
 
     await userEvent.click(menuButton);
-    expect(linkIn("Mobile", "Awards & impact")).toHaveAttribute("aria-current", "true");
+    expect(linkIn("Mobile", "Awards & Impact")).toHaveAttribute("aria-current", "true");
   });
 });

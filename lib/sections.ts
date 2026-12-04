@@ -2,7 +2,7 @@
 export const SECTIONS = [
   { id: "about", label: "About" },
   { id: "research", label: "Research" },
-  { id: "awards", label: "Awards & impact" },
+  { id: "awards", label: "Awards & Impact" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
