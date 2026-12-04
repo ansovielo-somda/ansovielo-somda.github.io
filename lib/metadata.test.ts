@@ -28,6 +28,16 @@ describe("buildMetadata", () => {
     expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
   });
 
+  it("declares the favicon for tabs and Google, and the home-screen icon, as files in /public", () => {
+    expect(metadata.icons).toEqual({
+      icon: [
+        { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+        { url: "/icon.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    });
+  });
+
   it("adds the Google Search Console token only when one is given", () => {
     expect(metadata.verification).toBeUndefined();
     expect(buildMetadata(profileFixture, SITE_URL, "abc123").verification).toEqual({ google: "abc123" });
